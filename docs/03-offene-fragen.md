@@ -1,0 +1,14 @@
+# Offene Fragen
+
+Stand: 2026-12-13 · Nur Fragen, die aktuell offen sind.
+
+| ID | Frage | Warum wichtig |
+| --- | --- | --- |
+| F-001 | Sollen Zertifikate auf einem Server signiert werden, damit sich kein Verlauf künstlich erzeugen lässt? Variante a: beim Ausstellen signieren (Text verlässt dafür kurz das Gerät). Variante b: Während des Schreibens regelmässig Prüfsummen mit Zeitstempel an den Server senden (Text bleibt auf dem Gerät, der Verlauf ist zeitlich verankert). | Ohne Signatur kann jemand mit Programmierkenntnissen ein gültiges Zertifikat fälschen (S-001). Mit Server: Datenschutz, Kosten, Betrieb. |
+| F-002 | Für wen zuerst: Schulen und Hochschulen (Lehrperson stellt Aufgabe, Schüler schreiben, Lehrperson prüft), Bewerbungen, Wettbewerbe, Journalismus? | Bestimmt Funktionen wie Aufgabenstellung, Abgabe, Fristen, Sammelprüfung mehrerer Zertifikate. |
+| F-003 | Sollen Texte auch auf einem Server gespeichert werden können (mit Konto), damit man auf einem anderen Gerät weiterschreiben kann? | Heute geht ein Text verloren, wenn man die Browserdaten löscht (D-007). |
+| F-004 | Weitere Massnahmen? Zum Beispiel Vollbild beim Schreiben verlangen, Rechtschreibprüfung ausschalten, Diktat sperren, Tipprhythmus auswerten (Abtippen erkennen), Schreibzeit begrenzen. | Jede Massnahme erschwert Missbrauch, stört aber ehrliche Schreibende (Z-1) oder verspricht mehr, als sie halten kann (Z-2). |
+| F-005 | Ab wann braucht es Startseite, Datenschutzerklärung und Impressum? | Vor dem ersten Test mit Aussenstehenden. |
+| F-006 | Endgültiger Name und Domain? „Human Written“ ist der Arbeitstitel. | Vor dem ersten Test, damit Zertifikate und Links gültig bleiben. |
+| F-007 | Geschäftsmodell: gratis für Schreibende und bezahlt für Schulen? Pro Zertifikat? | Bestimmt Funktionen und Hosting (GitHub Pages erlaubt keine kommerziellen Dienste). |
+| F-008 | Braucht das Schreiben auf dem Handy eine eigene Gestaltung oder eigene Regeln (Diktat, Wortvorschläge)? | Handy-Tastaturen fügen ganze Wörter auf einmal ein; das verändert die Kennzahlen (D-011). |
