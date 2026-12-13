@@ -63,5 +63,6 @@
   "verifyTitle": "Check certificate",
   "verifyLead": "Open a certificate file (.json). The check runs only in your browser, nothing is uploaded.",
   "checking": "Checking …",
-  "chooseFile": "Choose a file or drag it here"
+  "chooseFile": "Choose a file or drag it here",
+  "cpmShort": "fastest minute {max}"
 }

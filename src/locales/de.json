@@ -63,5 +63,6 @@
   "verifyTitle": "Zertifikat prüfen",
   "verifyLead": "Öffne eine Zertifikatsdatei (.json). Die Prüfung läuft nur in deinem Browser, nichts wird hochgeladen.",
   "checking": "Wird geprüft …",
-  "chooseFile": "Datei wählen oder hierher ziehen"
+  "chooseFile": "Datei wählen oder hierher ziehen",
+  "cpmShort": "schnellste Minute {max}"
 }
