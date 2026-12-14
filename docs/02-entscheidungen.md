@@ -1,6 +1,6 @@
 # Entscheidungen
 
-Stand: 2026-12-13 · Nur aktuell gültige Entscheidungen, nach Bereichen geordnet, innerhalb eines Bereichs nach Nummer. Format: Entscheidung · Begründung · Folgen. Die Nummern bleiben, auch wenn ein Eintrag den Bereich wechselt; Code und Commits verweisen darauf.
+Stand: 2026-12-14 · Nur aktuell gültige Entscheidungen, nach Bereichen geordnet, innerhalb eines Bereichs nach Nummer. Format: Entscheidung · Begründung · Folgen. Die Nummern bleiben, auch wenn ein Eintrag den Bereich wechselt; Code und Commits verweisen darauf.
 
 ## Übersicht
 
@@ -11,6 +11,8 @@ Stand: 2026-12-13 · Nur aktuell gültige Entscheidungen, nach Bereichen geordne
 - D-005 · Zertifikat bestätigt den Schreibverlauf, nicht „ohne KI“
 - D-006 · Zertifikat als Datei mit Prüfseite und Abspielen
 - D-011 · Zuerst für den Computer
+- D-012 · Zertifikat als Urkunde, Details für Prüfende aufklappbar
+- D-013 · Zuerst für Lehrpersonen der Sekundarstufe II
 
 **Technik und Betrieb** – Plattform, Speicher, Sprachen, Tests
 
@@ -37,13 +39,13 @@ Stand: 2026-12-13 · Nur aktuell gültige Entscheidungen, nach Bereichen geordne
 
 ### D-005 · Zertifikat bestätigt den Schreibverlauf, nicht „ohne KI“
 
-- **Entscheidung:** Das Zertifikat heisst „Zertifikat über den Schreibverlauf“ und sagt in zwei Kästen, was es bestätigt (Text in diesem Editor entstanden, abspielbar, Einfügen gesperrt, Auffälligkeiten aufgeführt) und was nicht (wer geschrieben hat, ob die Gedanken eigene sind, Abtippen von einem anderen Bildschirm). Dazu Kennzahlen: Länge, getippt, gelöscht, aktive Zeit, Zeitraum, Arbeitsblöcke, Tempo, eigene Einfügungen, grosse Einfügungen, Fenster verlassen. Keine Gesamtnote und keine KI-Wahrscheinlichkeit.
+- **Entscheidung:** Das Zertifikat heisst „Zertifikat über den Schreibverlauf“. Auf der Urkunde (D-012) sagt ein Satz, was es bestätigt und was nicht; ausführlich steht es in zwei Kästen unter „Für Prüfende“: was es bestätigt (Text in diesem Editor entstanden, abspielbar, Einfügen gesperrt, Auffälligkeiten aufgeführt) und was nicht (wer geschrieben hat, ob die Gedanken eigene sind, Abtippen von einem anderen Bildschirm). Dazu Kennzahlen: Länge, getippt, gelöscht, aktive Zeit, Zeitraum, Arbeitsblöcke, Tempo, eigene Einfügungen, grosse Einfügungen, Fenster verlassen. Keine Gesamtnote und keine KI-Wahrscheinlichkeit.
 - **Begründung:** Entscheid des Inhabers. Ein Browser-Editor kann nicht beweisen, dass keine KI genutzt wurde; eine solche Behauptung wäre irreführend und riskant. Ein ehrlicher Verlauf ist prüfbar und schafft Vertrauen (Z-2).
 - **Folgen:** Empfänger müssen den Verlauf selbst beurteilen. Hinweise auf Abtippen (gleichmässiges Tempo, wenig Überarbeitung, häufiges Verlassen des Fensters) nennt das Zertifikat als Lesehilfe, nicht als Urteil.
 
 ### D-006 · Zertifikat als Datei mit Prüfseite und Abspielen
 
-- **Entscheidung:** „Zertifikat“ im Editor zeigt das Zertifikat und lädt es als Datei herunter (`titel-zertifikat.json`: Text, Verlauf, Kennzahlen, SHA-256-Prüfsummen von Text und Verlauf). Auf der Seite „Zertifikat prüfen“ öffnet man die Datei; die Prüfung läuft nur im Browser: Der Verlauf muss genau den Text ergeben, Prüfsummen und Kennzahlen müssen stimmen. Danach lässt sich der Verlauf abspielen (1×, 5×, 25×, lange Pausen auf 1 Sekunde gekürzt). Eine Prüfnummer (erste 12 Zeichen der Prüfsumme) erleichtert das Vergleichen. Drucken blendet Knöpfe und Abspielen aus.
+- **Entscheidung:** „Zertifikat“ im Editor zeigt das Zertifikat und lädt es als Datei herunter (`titel-zertifikat.json`: Text, Verlauf, Kennzahlen, SHA-256-Prüfsummen von Text und Verlauf). Auf der Seite „Zertifikat prüfen“ öffnet man die Datei; die Prüfung läuft nur im Browser: Der Verlauf muss genau den Text ergeben, Prüfsummen und Kennzahlen müssen stimmen. Danach lässt sich der Verlauf abspielen (1×, 5×, 25×, lange Pausen auf 1 Sekunde gekürzt). Ein Echtheits-Code (erste 12 Zeichen der Prüfsumme) erleichtert das Vergleichen. Drucken blendet Knöpfe und Abspielen aus.
 - **Begründung:** Ohne Server und ohne Konto prüfbar (Z-3, Z-5). Abspielen zeigt anschaulich, wie der Text entstanden ist.
 - **Folgen:** Nachträgliche Änderungen an Text oder Kennzahlen fallen auf. Ein von Grund auf künstlich erzeugter Verlauf nicht, solange es keine Signatur gibt (S-001, F-001).
 
@@ -52,6 +54,18 @@ Stand: 2026-12-13 · Nur aktuell gültige Entscheidungen, nach Bereichen geordne
 - **Entscheidung:** Gestaltet für das Schreiben am Computer (breites Textfeld, Serifenschrift). Auf dem Handy funktioniert alles, die Tests laufen auch im Handy-Format.
 - **Begründung:** Längere Texte, für die ein Nachweis gefragt ist (Aufsätze, Bewerbungen), entstehen meist am Computer.
 - **Folgen:** Diktat und Wortvorschläge auf dem Handy erzeugen eigene Muster im Verlauf; ob das Handy eine eigene Gestaltung braucht, zeigt der Test (F-008).
+
+### D-012 · Zertifikat als Urkunde, Details für Prüfende aufklappbar
+
+- **Entscheidung:** Das Zertifikat beginnt mit einer Urkunde: Titel, Daten, eine Verlaufskurve (Länge des Texts über die aktive Schreibzeit, mit Strichen für neue Arbeitsblöcke, grosse Einfügungen und Fenster verlassen), drei Zahlen (Schreibzeit, beim Überarbeiten gelöscht, Vermerke) und ein Satz, was es bestätigt und was nicht. Darunter Text und Abspielen, ganz unten aufklappbar „Für Prüfende“ mit allen Kennzahlen und den beiden Kästen (D-005). Einfachere Sprache: „Echtheits-Code“ statt Prüfnummer, keine Dateiformate, Prüfergebnis ohne „Prüfsumme“. Die Kurve berechnet `curve()` in `src/lib/recorder.ts`; sie gehört nicht zum Dateiformat.
+- **Begründung:** Wunsch des Inhabers: weniger technisch, schönes Zertifikat. Empfänger (Lehrpersonen, Eltern, Arbeitgeber) sind Laien; die Kurve zeigt auf einen Blick, ob ein Text über Zeit gewachsen und überarbeitet worden ist. Die Nachprüfbarkeit bleibt vollständig erhalten.
+- **Folgen:** Die gedruckte Urkunde lässt sich ohne Datei nicht prüfen (S-008). Eine schönere Urkunde wirkt vertrauenswürdiger, ohne sicherer zu sein (S-001). Als Nächstes: Link mit QR-Code auf der Urkunde (F-009).
+
+### D-013 · Zuerst für Lehrpersonen der Sekundarstufe II
+
+- **Entscheidung:** Erste Zielgruppe sind Lehrpersonen der Sekundarstufe II in der Deutschschweiz (Gymnasium, Berufsfachschule) und ihre Schülerinnen und Schüler. Gelegenheitsnutzer (Blog, Bewerbung, Social Media) werden nur günstig nebenbei getestet.
+- **Begründung:** Marktanalyse vom 2026-12-14: Dort verlangt jemand einen Nachweis, und die grossen Anbieter zielen auf Hochschulen und Englisch. Gelegenheitsnutzer verlangt niemand einen Nachweis, und Einzelpersonen zahlen kaum. Mitbewerber mit Zertifikat: Turnitin Clarity, Grammarly Authorship, GPTZero Writing Report, TypedTrust, puddin.ai, ValidDraft, Writermark, TypeTrace, Core (meist gratis mit Kontingent, signiert, teilbar per Link). Human Written unterscheidet sich durch gesperrtes Einfügen, kein Konto, Daten nur auf dem Gerät und eine Datei, die ohne Server prüfbar ist.
+- **Folgen:** Funktionen wie Aufgabenstellung, Abgabe und Sammelprüfung mehrerer Zertifikate werden wichtiger; Datenschutz für Minderjährige zählt (F-005). Die Urkunde (D-012) richtet sich an Laien als Empfänger.
 
 ## Technik und Betrieb
 

@@ -124,3 +124,49 @@ export function stats(log: Op[]): Stats {
   s.maxCpm = Math.max(0, ...perMinute.values())
   return s
 }
+
+/** Ein Punkt der Verlaufskurve: aktive Schreibzeit in ms und Länge des Texts in diesem Moment */
+export type CurvePoint = [t: number, chars: number]
+
+export type Curve = {
+  points: CurvePoint[]
+  /** Vermerke auf der Zeitachse: grosse Einfügung, Fenster verlassen, neuer Arbeitsblock */
+  marks: { t: number; kind: 'big' | 'away' | 'session' }[]
+  /** Länge der Zeitachse (aktive Schreibzeit) und längster Stand des Texts */
+  activeMs: number
+  maxChars: number
+}
+
+/**
+ * Verlaufskurve fürs Zertifikat (D-012): Länge des Texts über die aktive Schreibzeit.
+ * Pausen über 2 Minuten werden wie in `stats()` weggelassen, damit Texte über mehrere Tage lesbar bleiben;
+ * neue Arbeitsblöcke erscheinen als Vermerk. Höchstens `maxPoints` Punkte, damit die Grafik klein bleibt.
+ */
+export function curve(log: Op[], maxPoints = 240): Curve {
+  const all: CurvePoint[] = []
+  const marks: Curve['marks'] = []
+  let clock = 0
+  let last: number | null = null
+  let chars = 0
+  let maxChars = 0
+  for (const [t, , del, ins, kind] of log) {
+    if (kind === 'away') {
+      marks.push({ t: clock, kind: 'away' })
+      continue
+    }
+    if (last !== null) {
+      const gap = t - last
+      if (gap <= ACTIVE_GAP) clock += gap
+      else if (gap > SESSION_GAP) marks.push({ t: clock, kind: 'session' })
+    }
+    last = t
+    chars += ins.length - del
+    maxChars = Math.max(maxChars, chars)
+    if (kind === 'big') marks.push({ t: clock, kind: 'big' })
+    all.push([clock, chars])
+  }
+  // Ausdünnen: gleichmässig verteilte Punkte, der letzte immer dabei
+  const step = Math.max(1, Math.ceil(all.length / maxPoints))
+  const points = all.filter((_, i) => i % step === 0 || i === all.length - 1)
+  return { points, marks, activeMs: clock, maxChars }
+}

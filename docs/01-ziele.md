@@ -1,10 +1,10 @@
 # Ziele
 
-Stand: 2026-12-13
+Stand: 2026-12-14
 
 **Kurz:** Ein Editor im Browser, in dem man Texte selbst schreibt. Er zeichnet jede Änderung mit Zeit auf, sperrt Einfügen von aussen und vermerkt grosse Einfügungen und Zeit ausserhalb des Fensters. Am Ende gibt es ein Zertifikat über den Schreibverlauf: eine Datei, die jede Person prüfen und abspielen kann. Das Zertifikat bestätigt, wie der Text entstanden ist, nicht dass keine KI im Spiel war (D-005).
 
-**Zielgruppe:** Vorerst Personen, die belegen wollen oder müssen, dass sie einen Text selbst geschrieben haben (Schülerinnen und Studierende, Bewerbende, Autorinnen), und Personen, die solche Texte erhalten und prüfen (Lehrpersonen, Arbeitgeber). Welche Gruppe zuerst, ist offen (F-002).
+**Zielgruppe:** Vorerst Personen, die belegen wollen oder müssen, dass sie einen Text selbst geschrieben haben (Schülerinnen und Studierende, Bewerbende, Autorinnen), und Personen, die solche Texte erhalten und prüfen (Lehrpersonen, Arbeitgeber). Zuerst Lehrpersonen der Sekundarstufe II in der Deutschschweiz und ihre Schülerinnen und Schüler (D-013); Gelegenheitsnutzer nur als Test.
 
 ## Kernziele
 
