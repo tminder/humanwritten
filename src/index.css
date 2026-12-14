@@ -261,6 +261,148 @@ button.icon {
   font-size: 2rem;
   margin: 4px 0;
 }
+/* Urkunde (D-012) */
+.diploma {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  outline: 1px solid var(--accent-soft);
+  outline-offset: -8px;
+  padding: 32px 32px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: center;
+}
+.diploma header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.diploma h1 {
+  font-size: 2.3rem;
+}
+.curve {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.curve svg {
+  width: 100%;
+  height: 140px;
+  display: block;
+  border-bottom: 1px solid var(--line);
+}
+.curve .area {
+  fill: var(--accent-soft);
+}
+.curve .line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.curve .mark {
+  stroke-width: 1.5;
+}
+.curve .mark.session {
+  stroke: var(--muted);
+  stroke-dasharray: 4 4;
+}
+.curve .mark.big {
+  stroke: var(--bad);
+}
+.curve .mark.away {
+  stroke: var(--muted);
+}
+.curve figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.curve figcaption > span:first-child {
+  flex-basis: 100%;
+}
+.curve .key::before {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  height: 0;
+  margin-right: 5px;
+  vertical-align: middle;
+  border-top: 2px solid var(--muted);
+}
+.curve .key.session::before {
+  border-top-style: dashed;
+}
+.curve .key.big::before {
+  border-color: var(--bad);
+}
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 0;
+}
+.highlights > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+}
+.highlights dt {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.highlights dd {
+  margin: 0;
+  font-family: var(--writing);
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+.highlights > div.warn dd {
+  color: var(--bad);
+}
+.diploma .summary {
+  font-size: 0.92rem;
+  max-width: 56ch;
+  margin: 0 auto;
+}
+.diploma footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  font-size: 0.8rem;
+}
+@media (max-width: 640px) {
+  .diploma {
+    padding: 24px 18px 16px;
+  }
+  .highlights {
+    grid-template-columns: 1fr;
+  }
+}
+.for-checkers {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.for-checkers summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+}
+.for-checkers[open] summary {
+  margin-bottom: 12px;
+}
+.for-checkers .stats {
+  margin-top: 12px;
+}
 .claims {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -387,5 +529,8 @@ code {
   :root {
     --bg: #fff;
     --card: #fff;
+  }
+  .diploma {
+    break-inside: avoid;
   }
 }

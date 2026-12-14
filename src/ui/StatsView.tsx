@@ -13,6 +13,27 @@ export function StatsLine({ s }: { s: Stats }) {
   )
 }
 
+/** Drei Zahlen auf der Urkunde (D-012): Schreibzeit, Überarbeitung, Vermerke */
+export function Highlights({ s }: { s: Stats }) {
+  const notes = [s.bigInserts > 0 && t('bigInserts', { n: s.bigInserts }), s.awayCount > 0 && t('awayTimes', { n: s.awayCount })].filter(Boolean)
+  return (
+    <dl className="highlights">
+      <div>
+        <dt>{t('hl_time')}</dt>
+        <dd>{t('minutesN', { n: minutes(s.activeMs) })}</dd>
+      </div>
+      <div>
+        <dt>{t('hl_revised')}</dt>
+        <dd>{t('chars', { n: s.deletedChars })}</dd>
+      </div>
+      <div className={s.bigInserts > 0 ? 'warn' : ''}>
+        <dt>{t('hl_notes')}</dt>
+        <dd>{notes.length ? notes.join(' · ') : t('notesNone')}</dd>
+      </div>
+    </dl>
+  )
+}
+
 /** Alle Kennzahlen des Zertifikats */
 export function StatsTable({ s }: { s: Stats }) {
   const rows: [string, string, boolean?][] = [

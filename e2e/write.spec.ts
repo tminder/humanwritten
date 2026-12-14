@@ -35,8 +35,14 @@ test('Zertifikat ausstellen, herunterladen und prüfen; Änderungen werden erkan
   await box.click()
   await page.keyboard.type('Liebe Anna, danke für alles.', { delay: 10 })
   await page.getByRole('link', { name: 'Zertifikat' }).click()
-  await expect(page.getByText('Zertifikat für deinen Text.', { exact: false })).toBeVisible()
+  await expect(page.getByText('Dein Zertifikat ist bereit.', { exact: false })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Brief' })).toBeVisible()
+  // Urkunde: Verlaufskurve und drei Zahlen; alle Kennzahlen erst nach Aufklappen
+  await expect(page.getByRole('img', { name: 'Wie der Text gewachsen ist' })).toBeVisible()
+  await expect(page.locator('.highlights')).toContainText('Vermerkekeine')
+  await expect(page.getByText('Aktive Schreibzeit')).toBeHidden()
+  await page.getByText('Für Prüfende', { exact: false }).click()
+  await expect(page.getByText('Aktive Schreibzeit')).toBeVisible()
   const dl = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Zertifikat herunterladen' }).click()
   expect((await dl).suggestedFilename()).toBe('brief-zertifikat.json')
@@ -47,7 +53,7 @@ test('Zertifikat ausstellen, herunterladen und prüfen; Änderungen werden erkan
   await page.goto('/#/pruefen')
   await expect(page.getByRole('heading', { name: 'Zertifikat prüfen' })).toBeVisible()
   await page.locator('input[type=file]').setInputFiles(asFile(json))
-  await expect(page.getByText('Echt und unverändert', { exact: false })).toBeVisible()
+  await expect(page.getByText('Echt: Das Zertifikat wurde', { exact: false })).toBeVisible()
   await expect(page.locator('.final-text')).toHaveText('Liebe Anna, danke für alles.')
 
   // Verlauf abspielen: vom Anfang bis zum ganzen Text
@@ -57,5 +63,5 @@ test('Zertifikat ausstellen, herunterladen und prüfen; Änderungen werden erkan
   // Text nachträglich geändert
   const cert = JSON.parse(json)
   await page.locator('input[type=file]').setInputFiles(asFile(JSON.stringify({ ...cert, text: 'Liebe Anna, danke für gar nichts.' })))
-  await expect(page.getByText('Der Schreibverlauf ergibt nicht diesen Text', { exact: false })).toBeVisible()
+  await expect(page.getByText('Text und Schreibverlauf passen nicht zusammen', { exact: false })).toBeVisible()
 })

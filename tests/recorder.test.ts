@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { BIG_INSERT, classify, diff, replay, stats, type Op } from '../src/lib/recorder'
+import { BIG_INSERT, classify, diff, curve, replay, stats, type Op } from '../src/lib/recorder'
 
 /** Text Zeichen für Zeichen tippen, alle `ms` Millisekunden ein Zeichen */
 function typed(text: string, start = 0, ms = 200, at = 0): Op[] {
@@ -60,5 +60,33 @@ describe('stats', () => {
 
   it('leerer Verlauf', () => {
     expect(stats([]).steps).toBe(0)
+  })
+})
+
+describe('curve', () => {
+  it('Textlänge über die aktive Zeit, lange Pausen weggelassen, Vermerke', () => {
+    const log: Op[] = [
+      ...typed('Hallo', 0, 1000),
+      [5000, 5, 0, ' ein langer eingefügter Textblock', 'big'],
+      [6000, 0, 5, '', 'type'],
+      [8000, 0, 30_000, '', 'away'],
+      [7000 + 40 * 60_000, 0, 0, 'X', 'type'],
+    ]
+    const c = curve(log)
+    expect(c.activeMs).toBe(stats(log).activeMs)
+    expect(c.points.at(-1)).toEqual([c.activeMs, replay(log).length])
+    expect(c.maxChars).toBe(5 + ' ein langer eingefügter Textblock'.length)
+    expect(c.marks.map((m) => m.kind)).toEqual(['big', 'away', 'session'])
+  })
+
+  it('dünnt lange Verläufe aus und behält den letzten Punkt', () => {
+    const log = typed('x'.repeat(1000), 0, 100)
+    const c = curve(log, 100)
+    expect(c.points.length).toBeLessThanOrEqual(101)
+    expect(c.points.at(-1)).toEqual([99_900, 1000])
+  })
+
+  it('leerer Verlauf', () => {
+    expect(curve([])).toEqual({ points: [], marks: [], activeMs: 0, maxChars: 0 })
   })
 })
